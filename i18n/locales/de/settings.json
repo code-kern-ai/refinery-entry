@@ -19,6 +19,8 @@
     "overview": {
         "remainingTime": "Verbleibende Zeit vor der automatischen Abmeldung"
     },
+    "linkedAccounts": "Anmeldemethoden",
+    "linkedAccountsDescription": "Verknüpfen Sie Ihr Microsoft-Konto, um sich zusätzlich zu E-Mail und Passwort per Single Sign-On anzumelden.",
     "hydraRevoke": {
         "title": "Verbundene Anwendungen",
         "description": "Apps, die Sie per OAuth2 autorisiert haben. Sie können den Zugriff pro App widerrufen; eine erneute Anmeldung kann nötig sein.",
