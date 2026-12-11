@@ -3,7 +3,7 @@ import { AxiosError } from "axios"
 import type { NextPage } from "next"
 import Head from "next/head"
 import { useRouter } from "next/router"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 import { Flow, Messages } from "../pkg"
 import { handleFlowError } from "../pkg/errors"
@@ -139,6 +139,18 @@ const Settings: NextPage = () => {
       .catch(handleFlowError(router, "settings", setInitialFlow))
   }, [flowId, router, router.isReady, returnTo, initialFlow])
 
+  // After linking/unlinking a social sign-in provider Kratos redirects back to /auth/settings?flow=...
+  // with "Your changes have been saved" (1050001). That redirect must not be treated like the
+  // post-recovery/invitation onboarding, which is also identified by the presence of ?flow=...
+  const isProviderLinkReturn = useMemo(() => {
+    if (!flowId || !initialFlow) return false;
+    const flowMessages: any[] = initialFlow.ui.messages ?? [];
+    return initialFlow.state === "success"
+      && flowMessages.some((message: any) => message.id === 1050001)
+      && !flowMessages.some((message: any) => message.id === 1060001)
+      && initialFlow.ui.nodes.some((node: UiNode) => node.group === "oidc");
+  }, [flowId, initialFlow]);
+
   useEffect(() => {
     if (!initialFlow || !loadPage) return;
     initialFlow.ui.nodes = prepareNodes(initialFlow);
@@ -172,6 +184,10 @@ const Settings: NextPage = () => {
 
   useEffect(() => {
     if (!changedFlow || !initialFlow || !loadPage) return;
+    if (isProviderLinkReturn) {
+      setBackButtonDisabled(false);
+      return;
+    }
     const firstNameButtonVal = (document.querySelector('input[name="traits.name.first"]') as HTMLInputElement)?.value;
     const lastNameButtonVal = (document.querySelector('input[name="traits.name.last"]') as HTMLInputElement)?.value;
     if (isOidc && isOidcInvitation) {
@@ -198,7 +214,7 @@ const Settings: NextPage = () => {
         setBackButtonDisabled(false);
       }
     }
-  }, [isOidc, isOidcInvitation, initialFlow, changedFlow, flowId, loadPage]);
+  }, [isOidc, isOidcInvitation, initialFlow, changedFlow, flowId, loadPage, isProviderLinkReturn]);
 
   useEffect(() => {
     if (!changedFlow) return;
@@ -209,7 +225,7 @@ const Settings: NextPage = () => {
           if (message.id === 1060001 && isOidc && isOidcInvitation) {
             return { ...message, id: 1060001 + 'a' };
           }
-          if (message.id === 1050001 && showPassword) {
+          if (message.id === 1050001 && showPassword && !isProviderLinkReturn) {
             return { ...message, id: 1050001 + 'a' };
           }
           if (message.id === 1060001 && !isOidc && !isOidcInvitation) {
@@ -221,7 +237,7 @@ const Settings: NextPage = () => {
       });
       setMessages(messagesMapped);
     }
-  }, [changedFlow, isOidc, isOidcInvitation, showPassword, flowId, isOidc])
+  }, [changedFlow, isOidc, isOidcInvitation, showPassword, flowId, isOidc, isProviderLinkReturn])
 
   const loadConnectedApplications = useCallback(
     async () => {
@@ -290,7 +306,7 @@ const Settings: NextPage = () => {
 
 
   useEffect(() => {
-    if (backButtonDisabled || !changedFlow || !changedFlow.ui.messages || !flowId) return;
+    if (backButtonDisabled || !changedFlow || !changedFlow.ui.messages || !flowId || isProviderLinkReturn) return;
     const messagesCopy = [...changedFlow.ui.messages];
     const messagesMapped = messagesCopy.map((message: any) => {
       if (message.id === 1050001 && !isOidc && showPassword && !backButtonDisabled) {
@@ -300,7 +316,7 @@ const Settings: NextPage = () => {
       return message;
     });
     setMessages(messagesMapped);
-  }, [backButtonDisabled, changedFlow, flowId, isOidc, showPassword]);
+  }, [backButtonDisabled, changedFlow, flowId, isOidc, showPassword, isProviderLinkReturn]);
 
   return (
     <>
@@ -368,6 +384,19 @@ const Settings: NextPage = () => {
               />
             </div> : <> </>}
           </>}
+
+          {(!isOidc && canShow && (!flowId || isProviderLinkReturn)) && changedFlow?.ui.nodes.some((node: UiNode) => node.group === "oidc") && (
+            <div className="form-container">
+              <h3 className="subtitle">{t('linkedAccounts')}</h3>
+              <p>{t('linkedAccountsDescription')}</p>
+              <Flow
+                hideGlobalMessages
+                onSubmit={onSubmit}
+                only="oidc"
+                flow={changedFlow}
+              />
+            </div>
+          )}
 
           {(isOidc && isOidcInvitation) ? <div className="form-container">
             <Flow

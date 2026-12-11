@@ -19,6 +19,8 @@
     "overview": {
         "remainingTime": "Remaining time before auto logout"
     },
+    "linkedAccounts": "Sign-in methods",
+    "linkedAccountsDescription": "Link your Microsoft account to sign in with single sign-on in addition to your email and password.",
     "hydraRevoke": {
         "title": "Connected applications",
         "description": "Apps you authorized with OAuth2. You can revoke access for each app; you may need to sign in again if you use it later.",
