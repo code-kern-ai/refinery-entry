@@ -1,4 +1,4 @@
-import { getNodeLabel } from "@ory/integrations/ui"
+import { getNodeLabel } from "./helpers"
 import { Checkbox } from "@ory/themes"
 
 import { NodeInputProps } from "./helpers"

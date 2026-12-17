@@ -1,5 +1,5 @@
 import { displayMessage } from "@/util/helper-functions"
-import { UiText } from "@ory/client"
+import { UiText } from "@ory/kratos-client"
 import { Alert, AlertContent } from "@ory/themes"
 import { useTranslation } from "react-i18next"
 

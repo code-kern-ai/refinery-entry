@@ -1,4 +1,4 @@
-import { UiNode, UiNodeAnchorAttributes } from "@ory/client"
+import { UiNode, UiNodeAnchorAttributes } from "@ory/kratos-client"
 import { Button } from "@ory/themes"
 
 interface Props {

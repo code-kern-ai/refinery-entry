@@ -10,8 +10,8 @@ import {
     UpdateSettingsFlowBody,
     UpdateVerificationFlowBody,
     VerificationFlow,
-} from "@ory/client"
-import { getNodeId, isUiNodeInputAttributes } from "@ory/integrations/ui"
+} from "@ory/kratos-client"
+import { getNodeId, isUiNodeInputAttributes } from "./helpers"
 import { Component, FormEvent, MouseEvent } from "react"
 
 import { Messages } from "./Messages"

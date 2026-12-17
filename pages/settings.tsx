@@ -1,4 +1,4 @@
-import { SettingsFlow, UiNode, UpdateSettingsFlowBody } from "@ory/client"
+import { SettingsFlow, UiNode, UpdateSettingsFlowBody } from "@ory/kratos-client"
 import { AxiosError } from "axios"
 import type { NextPage } from "next"
 import Head from "next/head"

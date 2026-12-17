@@ -1,11 +1,10 @@
-import { Configuration } from '@ory/kratos-client';
-import { Configuration as OryConfiguration, FrontendApi, OAuth2Api } from '@ory/client';
+import { Configuration as KratosConfiguration, FrontendApi } from '@ory/kratos-client';
+import { Configuration as HydraConfiguration, OAuth2Api } from '@ory/hydra-client';
 
 const ory = new FrontendApi(
-    new Configuration({
+    new KratosConfiguration({
         basePath: '/.ory/kratos/public/',
         baseOptions: {
-            // mode: 'no-cors',
             withCredentials: true,
         }
     })
@@ -17,7 +16,7 @@ const ory = new FrontendApi(
  * rewrite / transparent proxy — not an HTTP redirect to :4445 — or the browser will hit CORS.
  */
 export const hydraOAuth2 = new OAuth2Api(
-    new OryConfiguration({
+    new HydraConfiguration({
         basePath: '/.ory/hydra',
         baseOptions: {
             withCredentials: true,

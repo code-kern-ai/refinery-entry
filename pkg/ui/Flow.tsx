@@ -10,8 +10,8 @@ import {
   UpdateSettingsFlowBody,
   UpdateVerificationFlowBody,
   VerificationFlow,
-} from "@ory/client"
-import { getNodeId, isUiNodeInputAttributes } from "@ory/integrations/ui"
+} from "@ory/kratos-client"
+import { getNodeId, isUiNodeInputAttributes } from "./helpers"
 import { Component, FormEvent, MouseEvent } from "react"
 
 import { Messages } from "./Messages"
@@ -44,7 +44,7 @@ export type Props<T> = {
   | VerificationFlow
   | RecoveryFlow
   // Only show certain nodes. We will always render the default nodes for CSRF tokens.
-  only?: Methods
+  only?: Methods | Methods[]
   // Is triggered on submission
   onSubmit: (values: T) => Promise<void>
   // Do not show the global messages. Useful when rendering them elsewhere.
@@ -112,7 +112,8 @@ export class Flow<T extends Values> extends Component<Props<T>, State<T>> {
       if (!only) {
         return true
       }
-      return group === "default" || group === only
+      const groups: string[] = Array.isArray(only) ? only : [only]
+      return group === "default" || groups.includes(group)
     })
   }
 

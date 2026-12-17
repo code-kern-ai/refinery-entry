@@ -1,4 +1,4 @@
-import { LoginFlow, UpdateLoginFlowBody } from "@ory/client"
+import { LoginFlow, UpdateLoginFlowBody } from "@ory/kratos-client"
 import { AxiosError } from "axios"
 import type { NextPage } from "next"
 import Head from "next/head"

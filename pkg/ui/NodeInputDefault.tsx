@@ -1,7 +1,7 @@
 import { TextInput } from "@ory/themes"
 
 import { NodeInputProps } from "./helpers"
-import { getNodeLabel } from "@ory/integrations/ui"
+import { getNodeLabel } from "./helpers"
 import { Message } from "./Messages"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
