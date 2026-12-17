@@ -62,7 +62,10 @@ body {
 }
 
 button[name="method"],
-button[name="lookup_secret_regenerate"] {
+button[name="lookup_secret_regenerate"],
+/* Kratos v26 two-step registration "Back" and verification/recovery "Resend code" */
+button[name="screen"],
+button[name="email"] {
     width: 100%;
     display: flex;
     justify-content: center;

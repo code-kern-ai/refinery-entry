@@ -407,7 +407,8 @@ const Settings: NextPage = () => {
             />
           </div> : <> </>}
 
-          {canShow && 
+          {/* Only users with connected apps see the section; keep it after revoking the last one so the notice stays visible. */}
+          {canShow && (connectedApps.length > 0 || revokeNotice) &&
             <SettingsConnectedApplications
               applications={connectedApps}
               loadState={connectedAppsLoadState}
