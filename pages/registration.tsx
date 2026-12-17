@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react"
 import { KernLogo } from "@/pkg/ui/Icons"
 import ory from "@/pkg/sdk"
 import { handleFlowError } from "@/pkg/errors"
-import { Flow } from "@/pkg"
+import { Flow } from "@/pkg/ui"
 import { prepareNodes } from "@/util/helper-functions"
 
 // Renders the registration page

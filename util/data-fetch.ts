@@ -1,5 +1,6 @@
 import { FetchType, jsonFetchWrapper } from "@/submodules/javascript-functions/basic-fetch";
-import ory, { hydraOAuth2 } from "@/pkg/sdk";
+import axios from "axios";
+import type { OAuth2ConsentSession } from "@ory/hydra-client";
 import {
     consentSessionsToConnectedApplications,
     HydraConnectedApplication,
@@ -11,22 +12,17 @@ export const organizationEndpoint = `${BACKEND_BASE_URI}/api/v1/organization`;
 export type { HydraConnectedApplication };
 
 
-export async function getCurrentHydraSubject(): Promise<string> {
-    const { data } = await ory.toSession();
-    const subject = data.identity?.id;
-    if (!subject) throw new Error("No active session");
-    return subject;
-}
+// Connected applications (Hydra consent sessions) of the signed-in user. cognition-gateway resolves
+// the subject from the session itself, so only the current user's consents can be listed/revoked.
+const connectedApplicationsEndpoint = "/cognition-gateway/api/v1/hydra/consent-sessions";
 
 export async function fetchHydraConnectedApplicationsForCurrentUser(): Promise<HydraConnectedApplication[]> {
-    const subject = await getCurrentHydraSubject();
-    const { data } = await hydraOAuth2.listOAuth2ConsentSessions({ subject });
-    return consentSessionsToConnectedApplications(data);
+    const { data } = await axios.get<OAuth2ConsentSession[]>(connectedApplicationsEndpoint, { withCredentials: true });
+    return consentSessionsToConnectedApplications(data ?? []);
 }
 
 export async function revokeHydraOAuth2GrantsForClient(clientId: string): Promise<void> {
-    const subject = await getCurrentHydraSubject();
-    await hydraOAuth2.revokeOAuth2ConsentSessions({ subject, client: clientId });
+    await axios.delete(`${connectedApplicationsEndpoint}/${encodeURIComponent(clientId)}`, { withCredentials: true });
 }
 
 
