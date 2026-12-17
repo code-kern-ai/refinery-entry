@@ -19,6 +19,8 @@
     "overview": {
         "remainingTime": "Verbleibende tijd voor automatische afmelding"
     },
+    "linkedAccounts": "Aanmeldmethoden",
+    "linkedAccountsDescription": "Koppel je Microsoft-account om naast je e-mailadres en wachtwoord ook met single sign-on in te loggen.",
     "hydraRevoke": {
         "title": "Gekoppelde applicaties",
         "description": "Apps die u met OAuth2 hebt gemachtigd. U kunt de toegang per app intrekken; u moet zich mogelijk later opnieuw aanmelden.",

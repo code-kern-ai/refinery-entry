@@ -11,6 +11,9 @@ import { KernLogo } from "@/pkg/ui/Icons"
 
 import ory from "@/pkg/sdk"
 
+// Kratos UI message: "Signing in will link your account to ... at provider ..."
+const MSG_ACCOUNT_LINKING_INFO = 1010016
+
 const Login: NextPage = () => {
   const [initialFlow, setInitialFlow] = useState<LoginFlow>();
   const [changedFlow, setChangedFlow] = useState<LoginFlow>();
@@ -106,14 +109,37 @@ const Login: NextPage = () => {
 
   useEffect(() => {
     if (!initialFlow) return;
-    const linkageRequested = initialFlow.ui.messages?.some((message: any) => message.id === 4000007) && initialFlow.ui.messages?.some((message: any) => message.id === 1010016);
-    if (linkageRequested) {
-      initialFlow.ui.nodes = []
-      initialFlow.ui.messages = [{ id: 400002, type: "error", text: "An account with the same identifier exists already and can not be linked by social-sign-in." }]
-      setChangedFlow(initialFlow);
-      setIsAccLinkageRequested(linkageRequested);
+    // Account linking on login: the social sign-in returned an email that already belongs to an
+    // existing (e.g. email + password) identity. Kratos offers to link the provider once the user
+    // proves ownership by signing in with the existing credential ("Sign in and link", 1010017).
+    const linkageMessage: any = initialFlow.ui.messages?.find((message: any) => message.id === MSG_ACCOUNT_LINKING_INFO);
+    if (linkageMessage) {
+      const linkageData: any = JSON.parse(JSON.stringify(initialFlow));
+      const duplicateIdentifier: string = linkageMessage.context?.duplicateIdentifier ?? "";
+      // Kratos v1.1 leaves the provider empty in the message context; Microsoft is the only provider configured.
+      const provider: string = linkageMessage.context?.provider || "Microsoft";
+
+      // Only the existing-credential path is offered. The "Confirm with <provider>" button (group oidc)
+      // is dropped: with an empty provider it restarts the flow instead of linking.
+      linkageData.ui.nodes = linkageData.ui.nodes
+        .filter((node: any) => node.group === "default" || node.group === "password")
+        .map((node: any) => {
+          if (node.attributes?.name === "identifier" && !node.attributes.value && duplicateIdentifier) {
+            node.attributes.value = duplicateIdentifier;
+          }
+          return node;
+        });
+      linkageData.ui.messages = [{
+        id: MSG_ACCOUNT_LINKING_INFO,
+        type: "info",
+        text: `An account with the email "${duplicateIdentifier}" already exists. Sign in with your password to link your ${provider} account; afterwards you can use either method to sign in.`,
+      }];
+      setChangedFlow(linkageData);
+      setIsAccLinkageRequested(true);
+      setDisplayMailForm(true);
       return
     }
+    setIsAccLinkageRequested(false);
 
     const flowData: any = Object.assign({}, initialFlow);
 
@@ -201,13 +227,13 @@ const Login: NextPage = () => {
           <div className="ui-container">
             <div>
               {displayMailForm && <Flow onSubmit={onSubmit} flow={changedFlow} only="password" />}
-              <div className="button-wrapper">
+              {!isAccLinkageRequested && <div className="button-wrapper">
                 {displayMailForm ?
                   <button className="button" name="mail" value="Mail"
                     onClick={() => setDisplayMailForm(false)}>Go back</button> :
                   <button className="button" name="mail" value="Mail"
                     onClick={() => setDisplayMailForm(true)}>Sign in with Mail</button>}
-              </div>
+              </div>}
               {oidcFlow && !displayMailForm ?
                 <>
                   <Flow onSubmit={onSubmit} flow={oidcFlow} only="oidc" />
