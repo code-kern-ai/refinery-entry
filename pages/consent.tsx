@@ -1,4 +1,4 @@
-import { OAuth2ConsentRequest, AcceptOAuth2ConsentRequestSession } from "@ory/client"
+import { OAuth2ConsentRequest, AcceptOAuth2ConsentRequestSession } from "@ory/hydra-client"
 import type { NextPage } from "next"
 import Head from "next/head"
 import { useRouter } from "next/router"

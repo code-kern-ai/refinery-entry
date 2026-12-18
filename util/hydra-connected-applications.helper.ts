@@ -1,4 +1,4 @@
-import { OAuth2ConsentSession } from "@ory/client";
+import { OAuth2ConsentSession } from "@ory/hydra-client";
 
 export interface HydraConnectedApplication {
     readonly clientId: string;

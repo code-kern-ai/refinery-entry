@@ -1,11 +1,11 @@
-import { UiNode } from "@ory/client"
+import { UiNode } from "@ory/kratos-client"
 import {
   isUiNodeAnchorAttributes,
   isUiNodeImageAttributes,
   isUiNodeInputAttributes,
   isUiNodeScriptAttributes,
   isUiNodeTextAttributes,
-} from "@ory/integrations/ui"
+} from "./helpers"
 
 import { NodeAnchor } from "./NodeAnchor"
 import { NodeImage } from "./NodeImage"

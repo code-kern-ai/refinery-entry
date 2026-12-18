@@ -1,4 +1,4 @@
-import { RecoveryFlow, UpdateRecoveryFlowBody } from "@ory/client"
+import { RecoveryFlow, UpdateRecoveryFlowBody } from "@ory/kratos-client"
 import type { NextPage } from "next"
 import Head from "next/head"
 import { useRouter } from "next/router"

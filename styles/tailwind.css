@@ -84,14 +84,19 @@ button[name="lookup_secret_regenerate"] {
 }
 
 button[name="provider"],
-button[name="mail"] {
+button[name="mail"],
+/* secondary style, like "Go back": Kratos v26 two-step registration "Back" and verification/recovery "Resend code" */
+button[name="screen"],
+button[name="email"] {
     background-color: white !important;
     color: rgb(69, 69, 69) !important;
     border: 1px rgb(209 213 219) solid !important;
 }
 
 button[name="provider"]:hover,
-button[name="mail"]:hover {
+button[name="mail"]:hover,
+button[name="screen"]:hover,
+button[name="email"]:hover {
     border-color: #5AB370 !important;
     background-color: rgb(251, 251, 251) !important;
     transition: all 0.1s ease-in-out;

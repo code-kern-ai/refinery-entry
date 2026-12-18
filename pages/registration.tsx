@@ -1,4 +1,4 @@
-import { RegistrationFlow, UpdateRegistrationFlowBody } from "@ory/client"
+import { RegistrationFlow, UpdateRegistrationFlowBody } from "@ory/kratos-client"
 import { AxiosError } from "axios"
 import type { NextPage } from "next"
 import Head from "next/head"
@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react"
 import { KernLogo } from "@/pkg/ui/Icons"
 import ory from "@/pkg/sdk"
 import { handleFlowError } from "@/pkg/errors"
-import { Flow } from "@/pkg"
+import { Flow } from "@/pkg/ui"
 import { prepareNodes } from "@/util/helper-functions"
 
 // Renders the registration page
@@ -124,7 +124,10 @@ const Registration: NextPage = () => {
         <div id="signup">
           <h2 className="title">Register account</h2>
           <div>
-            <Flow onSubmit={onSubmit} flow={changedFlow} only="password" />
+            {/* Two-step registration (Kratos >= v1.2): step 1 shows the profile traits with a
+                "method=profile" submit, step 2 (state "choose_method") shows the password field with a
+                "screen=previous" back button. Both buttons are in the "profile" group. */}
+            <Flow onSubmit={onSubmit} flow={changedFlow} only={["password", "profile"]} />
             {oidcFlow ?
               <>
                 <div className="divider-outer"><span className="divider">Or</span></div>

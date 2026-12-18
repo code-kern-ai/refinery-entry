@@ -1,4 +1,4 @@
-import { UiNode, UiNodeTextAttributes, UiText } from "@ory/client"
+import { UiNode, UiNodeTextAttributes, UiText } from "@ory/kratos-client"
 import { CodeBox, P } from "@ory/themes"
 import styled from "styled-components"
 
