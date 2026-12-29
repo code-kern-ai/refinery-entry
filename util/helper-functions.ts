@@ -73,16 +73,27 @@ export function refactorFlowWithMoreMessages(flow: any) {
     return flow;
 }
 
+// `required` alone accepts whitespace-only values
+const NON_BLANK_PATTERN = ".*\\S.*";
+
+// Checks the saved identity, not the values currently typed into the form
+export function hasSavedFullName(flow: any): boolean {
+    const name = flow?.identity?.traits?.name;
+    return !!name?.first?.trim() && !!name?.last?.trim();
+}
+
 export function prepareNodes(flow: any) {
 
     let firstNameNode = flow.ui.nodes.find((node: any) => node.attributes?.name === "traits.name.first");
     if (firstNameNode) {
         firstNameNode.attributes.required = true
+        firstNameNode.attributes.pattern = NON_BLANK_PATTERN
     }
 
     let lastNameNode = flow.ui.nodes.find((node: any) => node.attributes?.name === "traits.name.last");
     if (lastNameNode) {
         lastNameNode.attributes.required = true
+        lastNameNode.attributes.pattern = NON_BLANK_PATTERN
     }
 
     let filteredNodes = flow.ui.nodes.filter((node: any) => !node.attributes?.name?.startsWith("metadata"));

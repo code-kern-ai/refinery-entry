@@ -9,7 +9,7 @@ import { Flow, Messages } from "../pkg"
 import { handleFlowError } from "../pkg/errors"
 import ory from "../pkg/sdk"
 import { KernLogo } from "@/pkg/ui/Icons"
-import { prepareNodes } from "@/util/helper-functions"
+import { hasSavedFullName, prepareNodes } from "@/util/helper-functions"
 import { WebSocketsService } from "@/submodules/react-components/hooks/web-socket/WebSocketsService"
 import {
     fetchHydraConnectedApplicationsForCurrentUser,
@@ -421,7 +421,7 @@ const Settings: NextPage = () => {
           }
 
           <div className="link-container">
-            <button className="link disabled:opacity-50 disabled:cursor-not-allowed" disabled={backButtonDisabled} onClick={() => {
+            <button className="link disabled:opacity-50 disabled:cursor-not-allowed" disabled={backButtonDisabled || !hasSavedFullName(changedFlow)} onClick={() => {
               router.push("/cognition")
             }}>{t('back')}</button>
           </div>
